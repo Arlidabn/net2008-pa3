@@ -1,17 +1,14 @@
 # net2008-pa3
 
-A log file goes in, a web page with a summary comes out.
+Turns an access log into a summary web page with one command.
+logsum.py runs in Docker and writes summary.json and summary.xml to a volume.
+Terraform creates the network, volume and two containers.
+Ansible sets up nginx in the second container to publish the summary.
 
-logsum.py runs in a Docker container and writes summary.json and summary.xml
-into a shared volume. Terraform creates the network, the volume and two
-containers. Ansible installs nginx in the second container and publishes the
-summary and a home page.
+Install: Docker, Terraform, Ansible (community.docker collection), Git, Python 3.
 
-Install: Docker, Terraform, Ansible (with the community.docker collection), Git, Python 3.
-
-Run:
-  ./run.sh          builds, applies, configures and checks everything
+Run: put a log in data/access.log, then:
+  ./run.sh          builds and runs everything
   ./run.sh destroy  removes the stack
 
-Put a log file in data/access.log first. The page is at http://localhost:8800
-and the results of the last run are saved in evidence/.
+The page is at http://localhost:8800. Results of the last run are in evidence/.
